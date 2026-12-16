@@ -7,12 +7,13 @@ import {
   Typography,
 } from '@mui/material'
 import { useSelector } from '@tanstack/react-form'
-import { createFileRoute, Link, useRouter } from '@tanstack/react-router'
+import { createFileRoute, useRouter } from '@tanstack/react-router'
 import { useState } from 'react'
 import { Events$cancel, Events$list, Events$restore } from '#/api/events'
 import type { ScheduledEvent } from '#/api/events'
 import { getToday } from '#/core/eventDates'
 import { CreateEventForm } from '#/components/forms/CreateEventForm'
+import { RouterButtonLink } from '#/components/navigation/RouterButtonLink'
 import { EventTable } from '#/components/schedule/EventTable'
 import { MonthCalendar } from '#/components/schedule/MonthCalendar'
 import { ScheduleToolbar } from '#/components/schedule/ScheduleToolbar'
@@ -55,9 +56,7 @@ export const Route = createFileRoute('/_auth/schedule')({
     return (
       <Container maxWidth="md" component="main" sx={{ py: 5 }}>
         <Stack spacing={2} sx={{ alignItems: 'flex-start' }}>
-          <Button component={Link} to="/">
-            กลับหน้าวัด
-          </Button>
+          <RouterButtonLink to="/">กลับหน้าวัด</RouterButtonLink>
           <Alert severity="error">โหลดรายการกิจกรรมไม่สำเร็จ</Alert>
           <Button variant="outlined" onClick={() => void router.invalidate()}>
             ลองอีกครั้ง

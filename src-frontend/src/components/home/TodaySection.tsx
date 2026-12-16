@@ -1,4 +1,4 @@
-import { Box, Grid, Link, Stack, Typography } from '@mui/material'
+import { Box, Grid, Stack, Typography } from '@mui/material'
 import { Link as RouterLink } from '@tanstack/react-router'
 import type { FC } from 'react'
 import { HomeContainer } from './HomeContainer'
@@ -48,17 +48,7 @@ export const TodaySection: FC = () => {
                 >
                   กำหนดการกิจกรรม
                 </Typography>
-                <Link
-                  component={RouterLink}
-                  to="/events"
-                  underline="always"
-                  sx={(theme) => ({
-                    color: theme.palette.text.primary,
-                    textUnderlineOffset: '0.25em',
-                  })}
-                >
-                  ดูกิจนิมนต์ทั้งหมด
-                </Link>
+                <RouterLink to="/events">ดูกิจนิมนต์ทั้งหมด</RouterLink>
               </Box>
               <Box
                 component="section"

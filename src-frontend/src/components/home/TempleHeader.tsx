@@ -1,25 +1,17 @@
-import {
-  AppBar,
-  Box,
-  Button,
-  Grid,
-  Link,
-  Toolbar,
-  Typography,
-  useTheme,
-} from '@mui/material'
-import { Link as RouterLink } from '@tanstack/react-router'
+import { AppBar, Box, Grid, Toolbar, Typography, useTheme } from '@mui/material'
+import { linkOptions } from '@tanstack/react-router'
 import type { FC } from 'react'
+import { RouterButtonLink } from '#/components/navigation/RouterButtonLink'
+import { RouterLink } from '#/components/navigation/RouterLink'
 import { HomeContainer } from './HomeContainer'
 import { TempleMark } from './TempleMark'
-import type { FileRouteTypes } from '#/routeTree.gen'
 
-const navItems: { hash?: string; to: FileRouteTypes['to']; label: string }[] = [
+const navItems = linkOptions([
   { to: '/', hash: 'home', label: 'หน้าแรก' },
   { to: '/', hash: 'story', label: 'ประวัติความเป็นมา' },
   { to: '/', hash: 'traces', label: 'อาคารและภาพเก่า' },
-  { to: '/events', label: 'ดูกิจนิมนต์ทั้งหมด' },
-]
+  { to: '/events', hash: undefined, label: 'ดูกิจนิมนต์ทั้งหมด' },
+])
 
 export const TempleHeader: FC<{
   canManageEvents: boolean
@@ -29,8 +21,7 @@ export const TempleHeader: FC<{
   return (
     <>
       <HomeContainer sx={{ py: 0.5 }}>
-        <Link
-          component={RouterLink}
+        <RouterLink
           to="."
           hash="main"
           preload={false}
@@ -38,7 +29,7 @@ export const TempleHeader: FC<{
           color={palette.text.primary}
         >
           ข้ามไปยังเนื้อหา
-        </Link>
+        </RouterLink>
       </HomeContainer>
       <AppBar
         position="sticky"
@@ -63,8 +54,7 @@ export const TempleHeader: FC<{
               alignItems: { xs: 'stretch', md: 'center' },
             }}
           >
-            <Link
-              component={RouterLink}
+            <RouterLink
               to="/"
               hash="home"
               aria-label="วัดประมุง หน้าแรก"
@@ -104,7 +94,7 @@ export const TempleHeader: FC<{
                   ประวัติและข้อมูลวัด
                 </Typography>
               </Box>
-            </Link>
+            </RouterLink>
             <Grid
               component="nav"
               aria-label="เมนูหลัก"
@@ -122,8 +112,7 @@ export const TempleHeader: FC<{
             >
               {navItems.map(({ to, hash, label }) => (
                 <Grid key={hash ?? to} size={{ xs: 1, md: 'auto' }}>
-                  <Link
-                    component={RouterLink}
+                  <RouterLink
                     to={to}
                     hash={hash}
                     activeOptions={{ exact: true, includeHash: true }}
@@ -137,18 +126,14 @@ export const TempleHeader: FC<{
                     }}
                   >
                     {label}
-                  </Link>
+                  </RouterLink>
                 </Grid>
               ))}
               {canManageEvents && (
                 <Grid size={{ xs: 2, sm: 4, md: 'auto' }}>
-                  <Button
-                    component={RouterLink}
-                    to="/schedule"
-                    variant="contained"
-                  >
+                  <RouterButtonLink to="/schedule" variant="contained">
                     จัดการกิจกรรม
-                  </Button>
+                  </RouterButtonLink>
                 </Grid>
               )}
             </Grid>

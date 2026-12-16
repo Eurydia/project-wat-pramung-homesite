@@ -1,5 +1,6 @@
-import { Grid, Link, Typography, useTheme } from '@mui/material'
+import { Grid, Typography, useTheme } from '@mui/material'
 import type { FC } from 'react'
+import { RouterLink } from '#/components/navigation/RouterLink'
 import { HomeContainer } from './HomeContainer'
 import { TempleMark } from './TempleMark'
 
@@ -14,8 +15,10 @@ export const TempleFooter: FC = () => {
         sx={{ alignItems: 'center', justifyContent: 'space-between' }}
       >
         <Grid size="auto">
-          <Link
-            href="#home"
+          <RouterLink
+            to="/"
+            hash="home"
+            preload={false}
             color={palette.text.primary}
             underline="none"
             sx={{
@@ -32,7 +35,7 @@ export const TempleFooter: FC = () => {
               })}
             />
             วัดประมุง
-          </Link>
+          </RouterLink>
         </Grid>
         <Grid size={{ xs: 12, sm: 'auto' }} sx={{ order: { xs: 1, sm: 0 } }}>
           <Typography
@@ -44,14 +47,16 @@ export const TempleFooter: FC = () => {
           </Typography>
         </Grid>
         <Grid size="auto">
-          <Link
-            href="#home"
+          <RouterLink
+            to="/"
+            hash="home"
+            preload={false}
             color={palette.text.secondary}
             variant="caption"
             underline="always"
           >
             กลับสู่ด้านบน
-          </Link>
+          </RouterLink>
         </Grid>
       </Grid>
     </HomeContainer>

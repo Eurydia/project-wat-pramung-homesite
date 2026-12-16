@@ -1,4 +1,5 @@
-import { Box, Button, Grid, Stack, Typography } from '@mui/material'
+import { Box, Grid, Stack, Typography } from '@mui/material'
+import { RouterButtonLink } from '#/components/navigation/RouterButtonLink'
 import type { FC } from 'react'
 import { HomeContainer } from './HomeContainer'
 import { PhotoPlaceholder } from './PhotoPlaceholder'
@@ -47,13 +48,15 @@ export const HeroSection: FC = () => {
             ประวัติความเป็นมา อาคารและศิลปกรรม และภาพเก่าของวัด
             <br /> รวมถึงข่าวสารและกำหนดการกิจกรรม
           </Typography>
-          <Button
+          <RouterButtonLink
             variant="contained"
-            href="#story"
+            to="/"
+            hash="story"
+            preload={false}
             sx={{ mt: 3.5, px: 3, py: 1.75 }}
           >
             ประวัติความเป็นมา
-          </Button>
+          </RouterButtonLink>
         </Grid>
         <Grid size={{ xs: 12, md: 6 }} component="figure" sx={{ m: 0 }}>
           <PhotoPlaceholder

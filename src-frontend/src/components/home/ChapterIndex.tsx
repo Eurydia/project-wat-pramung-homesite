@@ -1,5 +1,6 @@
-import { Grid, Link, Typography, useTheme } from '@mui/material'
+import { Grid, Typography, useTheme } from '@mui/material'
 import type { FC } from 'react'
+import { RouterLink } from '#/components/navigation/RouterLink'
 import { HomeContainer } from './HomeContainer'
 
 const chapters = [
@@ -45,8 +46,10 @@ export const ChapterIndex: FC = () => {
               pr: { xs: 1, lg: 2.5 },
             })}
           >
-            <Link
-              href={`#${id}`}
+            <RouterLink
+              to="/"
+              hash={id}
+              preload={false}
               color={palette.text.primary}
               underline="hover"
               sx={{ display: 'block' }}
@@ -65,7 +68,7 @@ export const ChapterIndex: FC = () => {
               >
                 {detail}
               </Typography>
-            </Link>
+            </RouterLink>
           </Grid>
         ))}
       </Grid>
