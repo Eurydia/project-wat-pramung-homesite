@@ -1,0 +1,13 @@
+services:
+  backend:
+    build:
+      context: ./src-backend
+    env_file:
+      - .env
+    ports:
+      - "6798:6798"
+    volumes:
+      - sqlite-data:/app/data
+
+volumes:
+  sqlite-data:
